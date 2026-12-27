@@ -2,6 +2,12 @@
 
 一个在 Android 手机上本地运行的 GitHub 线路优选工具。原理与 [zsh-cn/ghx](https://github.com/zsh-cn/ghx) 相同：解析 GitHub 相关域名的多个候选 IP，在本机实测后选最快的线路，再把域名解析或本地代理连接指向这条线路。不经过任何第三方加速服务器，不装 CA 证书，不做 TLS 中间人。
 
+
+## 下载
+
+- APK：[github-access-2.1.1.apk](https://github.com/isilakaxx/gh-pro/releases/download/v2.1.1/github-access-2.1.1.apk)
+- Releases：https://github.com/isilakaxx/gh-pro/releases
+
 ## 功能
 
 - **仅接管 DNS 的 VPN 模式**：通过 Android VpnService 把 DNS 请求接管到本机，GitHub 域名返回测速选出的最快 IP。
