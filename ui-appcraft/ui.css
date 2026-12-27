@@ -1,0 +1,710 @@
+/* App Craft Pro V3.0 · 空间液态光学 (Daylight) for GHX Mobile */
+:root {
+  --ambient-light-field:
+    radial-gradient(58% 64% at 18% 20%, rgba(56, 152, 255, 0.30) 0%, transparent 62%),
+    radial-gradient(54% 58% at 84% 22%, rgba(255, 166, 108, 0.26) 0%, transparent 60%),
+    radial-gradient(58% 60% at 52% 86%, rgba(36, 200, 150, 0.28) 0%, transparent 64%),
+    radial-gradient(46% 52% at 88% 82%, rgba(138, 122, 248, 0.16) 0%, transparent 58%),
+    #DCE7F5;
+
+  --ink-primary: #0B1320;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+
+  --glass-neutral-bg: linear-gradient(154deg, rgba(255,255,255,0.68) 0%, rgba(240,248,255,0.32) 52%, rgba(255,255,255,0.56) 100%);
+  --glass-rim: rgba(255, 255, 255, 0.94);
+  --glass-bevel: inset 0 1.6px 0 rgba(255, 255, 255, 0.98), inset 1.4px 0 0 rgba(255, 255, 255, 0.85);
+  --glass-caustic-blue: 0 20px 44px -14px rgba(14, 165, 233, 0.24), 0 6px 16px rgba(10, 28, 64, 0.08);
+  --glass-caustic-emerald: 0 22px 48px -14px rgba(16, 185, 129, 0.26), 0 6px 16px rgba(10, 28, 64, 0.08);
+  --glass-caustic-amber: 0 22px 48px -14px rgba(245, 158, 11, 0.24), 0 6px 16px rgba(10, 28, 64, 0.08);
+
+  --glass-hero-emerald:
+    radial-gradient(85% 90% at 24% 24%, rgba(52, 211, 153, 0.24) 0%, transparent 72%),
+    var(--glass-neutral-bg);
+  --glass-hero-amber:
+    radial-gradient(85% 90% at 78% 24%, rgba(251, 146, 60, 0.22) 0%, transparent 72%),
+    var(--glass-neutral-bg);
+
+  --ink-on-emerald: #04261C;
+  --hero-deep: linear-gradient(152deg, rgba(6, 95, 70, 0.92) 0%, rgba(4, 120, 87, 0.78) 48%, rgba(16, 185, 129, 0.72) 100%);
+  --hero-deep-rim: rgba(255, 255, 255, 0.38);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  background: var(--ambient-light-field);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- 外层光场 + 玻璃 ---------- */
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  overflow: hidden;
+  background: var(--ambient-light-field);
+}
+
+.glass {
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), var(--glass-caustic-blue);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+/* ---------- 顶部 ---------- */
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 14px;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), 0 6px 14px -6px rgba(10, 28, 64, 0.25);
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 1px;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), 0 8px 18px -8px rgba(10, 28, 64, 0.28);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.status-chip.on {
+  box-shadow: var(--glass-bevel), 0 10px 22px -8px rgba(16, 185, 129, 0.45);
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #94A3B8;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+}
+
+.status-chip.on .status-dot {
+  background: #10B981;
+  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.18);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18); }
+  50% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0.06); }
+}
+
+/* ---------- 滚动区 ---------- */
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(96px + env(safe-area-inset-top, 0px)) 16px calc(90px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 规则 1–4：主角卡（二八法则里的 20%） */
+.hero {
+  border-radius: 28px;
+  padding: 12px;
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), var(--glass-caustic-emerald);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+.hero-inner {
+  border-radius: 18px; /* 28 - 10 */
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--glass-hero-emerald);
+}
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  letter-spacing: 0.4px;
+}
+
+.hero-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.hero-pill.off {
+  color: #92400E;
+  background: rgba(245, 158, 11, 0.16);
+}
+
+.hero-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hero-ip {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: var(--ink-primary);
+  transition: filter 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-ip.rolling {
+  filter: blur(1.8px);
+  transform: translateY(-2px);
+}
+
+.hero-ms {
+  font-size: 13px;
+  font-weight: 600;
+  color: #047857;
+}
+
+.hero-domain {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.hero-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.hero-timer .line {
+  flex: 1;
+  height: 1px;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+/* 主按钮：深翡翠液滴 */
+.hero-btn {
+  appearance: none;
+  border: none;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  background: var(--hero-deep);
+  border: 1.4px solid var(--hero-deep-rim);
+  box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.4), 0 14px 28px -10px rgba(4, 120, 87, 0.55);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.hero-btn.stop {
+  background: linear-gradient(152deg, rgba(120, 53, 15, 0.92) 0%, rgba(180, 83, 9, 0.82) 52%, rgba(245, 158, 11, 0.78) 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1.6px 0 rgba(255,255,255,0.4), 0 14px 28px -10px rgba(180, 83, 9, 0.5);
+}
+
+/* 规则 8：停止后的微光与时间戳 */
+.hero-timestamp {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.hero-timestamp.show {
+  display: inline-flex;
+}
+
+/* 一键访问 GitHub */
+.open-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: #047857;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1.2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1.2px 0 rgba(255,255,255,0.9), 0 8px 18px -10px rgba(10, 28, 64, 0.25);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.open-link:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.open-link svg { width: 17px; height: 17px; }
+
+/* 点击加速时从按钮中心扩散的水波 */
+.ripple-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ripple-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(16, 185, 129, 0.55);
+  box-shadow: 0 0 18px 2px rgba(16, 185, 129, 0.18);
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: rippleWave 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ripple-ring.tinted {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, rgba(52, 211, 153, 0.06) 55%, transparent 70%);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes rippleWave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.hero-btn.droplet {
+  animation: dropletPress 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dropletPress {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.96, 0.93); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 二八里的 80%：无色清透卡 ---------- */
+.card {
+  border-radius: 22px;
+  padding: 8px;
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), 0 16px 34px -18px rgba(10, 28, 64, 0.18);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+}
+
+.card-inner {
+  border-radius: 14px; /* 22 - 8 */
+  padding: 12px 12px 10px;
+}
+
+/* 线路列表：固定高度内滚窗口 */
+.line-window {
+  max-height: 300px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.line-window::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 8px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.card-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* 线路列表：行 + 0.20s 原位缩放详情 */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border-radius: 13px;
+  transition: background 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row:active {
+  transform: scale(0.985);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.row + .row {
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.row-domain {
+  font-size: 13.5px;
+  font-weight: 700;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-ip {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.row-ms {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #047857;
+  min-width: 48px;
+  text-align: right;
+}
+
+.row-ms.fail {
+  color: #B45309;
+}
+
+.empty {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  padding: 6px 10px 10px;
+  line-height: 1.6;
+}
+
+/* 本地代理卡 */
+.proxy-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px 10px;
+}
+
+.proxy-addr {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-btn {
+  appearance: none;
+  border: 1.2px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(154deg, rgba(255,255,255,0.75), rgba(240,248,255,0.5));
+  box-shadow: inset 0 1.4px 0 rgba(255,255,255,0.9), 0 6px 14px -8px rgba(10,28,64,0.28);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 12px;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+}
+
+.mini-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.mini-btn.on {
+  background: linear-gradient(154deg, rgba(4, 120, 87, 0.92), rgba(16, 185, 129, 0.86));
+  color: #fff;
+  border-color: rgba(255,255,255,0.45);
+  box-shadow: inset 0 1.4px 0 rgba(255,255,255,0.4), 0 10px 20px -8px rgba(4,120,87,0.5);
+}
+
+.proxy-help {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  padding: 0 10px 8px;
+}
+
+/* 日志 */
+.log-box {
+  padding: 0 8px 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-line {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  display: flex;
+  gap: 8px;
+}
+
+.log-time {
+  color: var(--ink-muted);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 悬浮底部玻璃 Dock */
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 999px;
+  background: var(--glass-neutral-bg);
+  border: 1.4px solid var(--glass-rim);
+  box-shadow: var(--glass-bevel), 0 18px 40px -16px rgba(10, 28, 64, 0.38);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  z-index: 30;
+}
+
+.dock-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  width: 46px;
+  height: 42px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-secondary);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease;
+}
+
+.dock-item:active { transform: scale(0.92); }
+
+.dock-item.active {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.dock-item svg { width: 21px; height: 21px; }
+
+/* 底部提示 Snackbar（规则 8 拦截） */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translate(-50%, 12px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 28px -10px rgba(10, 28, 64, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+  z-index: 40;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 棱镜开屏（规则 10，0.8s） */
+.launch {
+  position: absolute;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--ambient-light-field);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.launch.gone {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.launch-beam {
+  width: 74px;
+  height: 74px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.launch-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, rgba(56,152,255,0.55), rgba(52,211,153,0.6), rgba(255,166,108,0.55), rgba(138,122,248,0.45), rgba(56,152,255,0.55));
+  filter: blur(10px);
+  opacity: 0.9;
+  animation: beamSpin 1.1s linear infinite;
+}
+
+.launch-core {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.86);
+  border: 1.4px solid rgba(255,255,255,0.98);
+  box-shadow: inset 0 1.4px 0 rgba(255,255,255,0.98), 0 10px 22px -8px rgba(14,165,233,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes beamSpin {
+  to { transform: rotate(360deg); }
+}
+
+.launch-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  letter-spacing: 0.4px;
+}
+
+.launch-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: -6px;
+}
+
+/* 适配小屏/横屏 */
+@media (max-height: 640px) {
+  .scroll { padding-top: 70px; }
+  .hero-ip { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple-ring, .hero-btn.droplet { animation: none; }
+}

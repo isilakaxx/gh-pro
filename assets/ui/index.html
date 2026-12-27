@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="ui.css">
+<title>GHX 加速</title>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="scroll" id="scroll">
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-head">
+          <div class="hero-title">当前最快线路</div>
+          <div class="hero-pill" id="heroPill">运行中</div>
+        </div>
+        <div class="hero-value">
+          <div class="hero-ip" id="heroIp">—</div>
+          <div class="hero-ms" id="heroMs"></div>
+        </div>
+        <div class="hero-domain" id="heroDomain">尚无线路</div>
+        <div class="hero-timer">
+          <span>已处理 <span id="heroQueries">0</span> 次查询</span>
+          <span class="line"></span>
+          <span>仅接管 DNS</span>
+        </div>
+        <button class="hero-btn" id="toggleBtn">开始加速</button>
+        <div class="hero-timestamp" id="heroStamp"></div>
+        <a class="open-link" id="openGithub" href="https://github.com" target="_blank" rel="noopener">
+          <span>一键访问 GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">线路列表</div>
+        <div class="card-meta" id="lineMeta">测速自选</div>
+      </div>
+      <div class="card-inner line-window" id="lineList"></div>
+    </section>
+
+    <section class="card" id="proxyCard">
+      <div class="card-head">
+        <div class="card-title">本地代理</div>
+        <button class="mini-btn" id="proxyBtn">启动代理</button>
+      </div>
+      <div class="proxy-line">
+        <div class="proxy-addr" id="proxyAddr">127.0.0.1:38457</div>
+        <button class="mini-btn" id="refreshBtn">重新测速</button>
+      </div>
+      <div class="proxy-help" id="proxyHelp">启动后浏览器或工具把 HTTP 代理指向 127.0.0.1:38457，失败时自动换 IP 重试。</div>
+    </section>
+
+    <section class="card" id="logCard">
+      <div class="card-head">
+        <div class="card-title">运行日志</div>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </section>
+  </div>
+
+  <div class="dock">
+    <button class="dock-item active" data-target="hero" aria-label="线路">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.4 2.5 13.6 0 16M12 4c-2.5 2.4-2.5 13.6 0 16"/></svg>
+    </button>
+    <button class="dock-item" data-target="proxyCard" aria-label="代理">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M8 21h8M12 17v4"/><path d="M8 11h8"/></svg>
+    </button>
+    <button class="dock-item" data-target="logCard" aria-label="日志">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+    </button>
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3.5v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9v-5L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">github访问</div>
+        <div class="brand-sub">GitHub 线路优选</div>
+      </div>
+    </div>
+    <div class="status-chip" id="statusChip">
+      <span class="status-dot"></span>
+      <span id="statusText">未启动</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="launch" id="launch">
+    <div class="launch-beam"><div class="launch-core">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3.5v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9v-5L12 3z"/></svg>
+    </div></div>
+    <div class="launch-title">github访问</div>
+    <div class="launch-sub">正在汇聚最快线路</div>
+  </div>
+
+</div>
+<script src="ui.js"></script>
+</body>
+</html>
